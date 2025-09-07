@@ -23,7 +23,8 @@
                         <h1 class="text-white text-2xl font-semibold mb-2 truncate"><%= val %></h1>
                         <div class="flex w-full justify-between items-center mt-3">
                             <a class="inline-block text-blue-400 hover:text-blue-300 underline transition" href="/file/<%= val %>">Read More</a>
-                            <a class="text-zinc-600" href="/edit/<%= val %>">edit</a>
+                            <a class="text-zinc-500 hover:text-zinc-400" href="/edit/<%= val %>">edit</a>
+                            <a class="text-red-500 hover:text-red-400" href="/delete/<%= val %>">delete</a>
                         </div>   
                     </div>
                 <% }) %>

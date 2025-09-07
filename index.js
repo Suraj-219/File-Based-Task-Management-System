@@ -3,6 +3,8 @@ const app = express();
 const path = require('path');
 const fs = require('fs');
 
+
+
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({ extended: true}));
@@ -24,6 +26,14 @@ app.get("/edit/:filename", function(req,res){
     res.render('edit',{filename: req.params.filename});
 })
 
+app.get("/delete/:filename", function(req, res){
+    fs.unlink(`./files/${req.params.filename}`, function(err){
+        if (err) return res.status(500).send("Error deleting file");
+        res.redirect("/");
+    });
+});
+
+
 app.post("/edit", function(req,res){
     fs.rename(`./files/${req.body.previous}`, `./files/${req.body.new}`, function(err){
         res.redirect("/"); 
@@ -31,9 +41,13 @@ app.post("/edit", function(req,res){
 })
 
 app.post("/create", function(req,res){
-    fs.writeFileSync(`./files/${req.body.title.split(' ').join('')}.txt`, req.body.details, function(err){
-        res.redirect("/");
+    fs.writeFile(`./files/${req.body.title.split(' ').join('')}.txt`, req.body.details, function(err){
+    if (err) return res.send("Error creating file");
+    res.redirect("/");
     });
 })
+
+
+
 
 app.listen(3000);
